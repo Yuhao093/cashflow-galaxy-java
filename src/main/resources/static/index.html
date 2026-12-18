@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>现金流演示看板（合成数据）</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f3f5; color: #1d2129; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    header { background: #fff; border-bottom: 1px solid #e5e6eb; padding: 18px 28px; display: flex; align-items: baseline; gap: 14px; }
+    header h1 { margin: 0; font-size: 20px; }
+    header span { color: #86909c; font-size: 13px; }
+    main { max-width: 1080px; margin: 22px auto; padding: 0 18px; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .card { background: #fff; border-radius: 8px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+    .card .label { color: #86909c; font-size: 13px; }
+    .card .value { margin-top: 6px; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .card .value.in { color: #00a870; }
+    .card .value.out { color: #d54941; }
+    section { background: #fff; border-radius: 8px; padding: 18px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+    section h2 { margin: 0 0 12px; font-size: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #f0f1f3; }
+    th { color: #86909c; font-weight: 500; background: #fafbfc; }
+    td.num { font-variant-numeric: tabular-nums; }
+    .tag-in { color: #00a870; }
+    .tag-out { color: #d54941; }
+    .bars { display: flex; align-items: flex-end; gap: 22px; height: 160px; padding: 8px 6px 0; }
+    .bar-group { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+    .bar-track { display: flex; align-items: flex-end; gap: 4px; height: 120px; }
+    .bar { width: 14px; border-radius: 3px 3px 0 0; }
+    .bar.in { background: #00a870; }
+    .bar.out { background: #d54941; }
+    .bar-date { margin-top: 8px; font-size: 12px; color: #86909c; }
+    .legend { display: flex; gap: 16px; font-size: 12px; color: #4e5969; margin-bottom: 6px; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+    .muted { color: #86909c; font-size: 12px; margin-top: 8px; }
+    #error { color: #d54941; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>现金流演示看板</h1>
+  <span>合成数据 · 演示集团 / 演示公司 / 演示银行A–C（非真实业务数据）</span>
+</header>
+<main>
+  <div id="error"></div>
+  <div class="cards">
+    <div class="card"><div class="label">总流入</div><div class="value in" id="inflow">--</div></div>
+    <div class="card"><div class="label">总流出</div><div class="value out" id="outflow">--</div></div>
+    <div class="card"><div class="label">当前余额</div><div class="value" id="balance">--</div></div>
+    <div class="card"><div class="label">活跃账户数</div><div class="value" id="accounts">--</div></div>
+  </div>
+  <section>
+    <h2>近几日现金流趋势</h2>
+    <div class="legend"><span><i class="dot" style="background:#00a870"></i>流入</span><span><i class="dot" style="background:#d54941"></i>流出</span></div>
+    <div class="bars" id="trend"></div>
+  </section>
+  <section>
+    <h2>最新流水</h2>
+    <table>
+      <thead><tr><th>日期</th><th>银行</th><th>尾号</th><th>收支</th><th>金额</th><th>余额</th><th>来源</th></tr></thead>
+      <tbody id="records"></tbody>
+    </table>
+    <div class="muted">数据来自本机 Spring Boot 演示服务（H2 内存库 + 合成种子数据）</div>
+  </section>
+</main>
+<script>
+  const fmt = n => Number(n).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const api = async path => {
+    const r = await fetch('/api/v1/' + path);
+    if (!r.ok) throw new Error(path + ' HTTP ' + r.status);
+    const j = await r.json();
+    if (j.code !== 0) throw new Error(j.message || '接口返回异常');
+    return j.data;
+  };
+  (async () => {
+    try {
+      const [summary, trend, records] = await Promise.all([
+        api('galaxy/summary'), api('galaxy/trend'), api('galaxy/records?limit=10')
+      ]);
+      document.getElementById('inflow').textContent = '￥' + fmt(summary.inflow);
+      document.getElementById('outflow').textContent = '￥' + fmt(summary.outflow);
+      document.getElementById('balance').textContent = '￥' + fmt(summary.balance);
+      document.getElementById('accounts').textContent = summary.account_count;
+      const opt = trend.option, dates = opt.xAxis.data;
+      const ins = opt.series.find(s => s.name === '流入').data;
+      const outs = opt.series.find(s => s.name === '流出').data;
+      const max = Math.max(...ins, ...outs, 1);
+      document.getElementById('trend').innerHTML = dates.map((d, i) => `
+        <div class="bar-group">
+          <div class="bar-track">
+            <div class="bar in" style="height:${Math.max(2, ins[i] / max * 120)}px" title="流入 ￥${fmt(ins[i])}"></div>
+            <div class="bar out" style="height:${Math.max(2, outs[i] / max * 120)}px" title="流出 ￥${fmt(outs[i])}"></div>
+          </div>
+          <div class="bar-date">${d.slice(5)}</div>
+        </div>`).join('');
+      document.getElementById('records').innerHTML = records.map(r => `
+        <tr>
+          <td>${r.tx_date}</td><td>${r.bank_name}</td><td>${r.account_tail}</td>
+          <td class="${r.direction === 'in' ? 'tag-in' : 'tag-out'}">${r.direction === 'in' ? '收入' : '支出'}</td>
+          <td class="num">￥${fmt(r.amount)}</td><td class="num">￥${fmt(r.balance)}</td><td>${r.source}</td>
+        </tr>`).join('');
+    } catch (e) {
+      document.getElementById('error').textContent = '加载失败：' + e.message;
+    }
+  })();
+</script>
+</body>
+</html>

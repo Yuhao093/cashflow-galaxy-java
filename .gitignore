@@ -1,0 +1,24 @@
+target/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/*.log
+frontend/tsconfig.tsbuildinfo
+frontend/src/**/*.vue.js
+frontend/src/**/*.vue.js.map
+
+# Local runtime data
+/data/
+.runtime/

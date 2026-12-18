@@ -1,0 +1,104 @@
+server:
+  address: 127.0.0.1
+  port: ${CASHFLOW_DEMO_PORT:9520}
+  servlet:
+    session:
+      timeout: 30m
+      tracking-modes: cookie
+      cookie:
+        name: CFGSESSION
+        http-only: true
+        same-site: strict
+spring:
+  config:
+    import: optional:file:${user.home}/.cashflow-galaxy/auth.properties
+  application:
+    name: cashflow-galaxy-java-demo
+  datasource:
+    url: jdbc:h2:mem:cashflow_demo;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ''
+  flyway:
+    locations: classpath:db/migration
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    serialization:
+      write-dates-as-timestamps: false
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 55MB
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+cashflow:
+  redis-enabled: false
+  seed-demo-data: true
+  llm:
+    enabled: ${CASHFLOW_LLM_ENABLED:${LLM_ENABLED:false}}
+    provider: ${CASHFLOW_LLM_PROVIDER:${LLM_PROVIDER:ollama}}
+    ollama-url: ${CASHFLOW_LLM_OLLAMA_URL:${OLLAMA_URL:http://localhost:11434/api/chat}}
+    ollama-model: ${CASHFLOW_LLM_OLLAMA_MODEL:${OLLAMA_MODEL:qwen2.5:14b}}
+    siliconflow-url: ${CASHFLOW_LLM_SILICONFLOW_URL:${SILICONFLOW_URL:https://api.siliconflow.cn/v1/chat/completions}}
+    siliconflow-api-key: ${CASHFLOW_LLM_SILICONFLOW_API_KEY:${SILICONFLOW_API_KEY:}}
+    siliconflow-model: ${CASHFLOW_LLM_SILICONFLOW_MODEL:${SILICONFLOW_MODEL:Qwen/Qwen2.5-72B-Instruct}}
+    timeout-seconds: ${CASHFLOW_LLM_TIMEOUT_SECONDS:${LLM_TIMEOUT:35}}
+    max-tokens: ${CASHFLOW_LLM_MAX_TOKENS:${TEMPLATE_GEN_MAX_TOKENS:768}}
+  ocr:
+    enabled: ${CASHFLOW_OCR_ENABLED:false}
+    provider: ${CASHFLOW_OCR_PROVIDER:local}
+    base-url: ${CASHFLOW_OCR_BASE_URL:}
+    api-key: ${CASHFLOW_OCR_API_KEY:}
+    model: ${CASHFLOW_OCR_MODEL:}
+    timeout-seconds: ${CASHFLOW_OCR_TIMEOUT_SECONDS:240}
+    default-max-pages: ${OCR_DEFAULT_MAX_PAGES:12}
+    max-file-size-mb: ${CASHFLOW_OCR_MAX_FILE_SIZE_MB:50}
+    dpi: ${OCR_DPI:170}
+    page-chunk: ${OCR_PAGE_CHUNK:4}
+    task-timeout-seconds: ${OCR_TASK_MAX_RUNTIME_SEC:1800}
+    external-skill-script: ${CONTRACT_SKILL_SCRIPT:}
+    external-skill-python: ${CONTRACT_SKILL_PYTHON:python3}
+    external-skill-timeout-seconds: ${CONTRACT_SKILL_TIMEOUT_SEC:240}
+  vlm:
+    enabled: ${CASHFLOW_VLM_ENABLED:false}
+    provider: ${CASHFLOW_VLM_PROVIDER:openai_compatible}
+    base-url: ${CASHFLOW_VLM_BASE_URL:}
+    api-key: ${CASHFLOW_VLM_API_KEY:}
+    model: ${CASHFLOW_VLM_MODEL:}
+    timeout-seconds: ${CASHFLOW_VLM_TIMEOUT_SECONDS:120}
+    max-pages: ${CASHFLOW_VLM_MAX_PAGES:12}
+    max-image-bytes: ${CASHFLOW_VLM_MAX_IMAGE_BYTES:10485760}
+    prompt-version: ${CASHFLOW_VLM_PROMPT_VERSION:contract-extract-v1}
+    max-tokens: ${CASHFLOW_VLM_MAX_TOKENS:2048}
+---
+spring:
+  config:
+    activate:
+      on-profile: mysql
+  datasource:
+    url: jdbc:mysql://127.0.0.1:${CASHFLOW_DEMO_MYSQL_PORT:33306}/cashflow_java_demo?connectionTimeZone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${CASHFLOW_DEMO_MYSQL_USER:cashflow_demo}
+    password: ${CASHFLOW_DEMO_MYSQL_PASSWORD}
+---
+spring:
+  config:
+    activate:
+      on-profile: redis
+  data:
+    redis:
+      host: 127.0.0.1
+      port: ${CASHFLOW_DEMO_REDIS_PORT:36379}
+      timeout: 500ms
+      connect-timeout: 500ms
+cashflow:
+  redis-enabled: true
+---
+spring:
+  config:
+    activate:
+      on-profile: local-model
+cashflow:
+  llm:
+    enabled: true
+    ollama-model: ${CASHFLOW_DEMO_OLLAMA_MODEL:qwen2.5:7b}

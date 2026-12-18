@@ -1,0 +1,38 @@
+{
+  "7001": {
+    "bank_name": "演示银行A",
+    "bank_id": "demo_1_7001",
+    "sub_id": "comp_demo_1",
+    "account_no": "****7001"
+  },
+  "7002": {
+    "bank_name": "演示银行B",
+    "bank_id": "demo_2_7002",
+    "sub_id": "comp_demo_1",
+    "account_no": "****7002"
+  },
+  "7003": {
+    "bank_name": "演示银行B",
+    "bank_id": "demo_2_7003",
+    "sub_id": "comp_demo_2",
+    "account_no": "****7003"
+  },
+  "7004": {
+    "bank_name": "演示银行C",
+    "bank_id": "demo_3_7004",
+    "sub_id": "comp_demo_2",
+    "account_no": "****7004"
+  },
+  "7005": {
+    "bank_name": "演示银行C",
+    "bank_id": "demo_3_7005",
+    "sub_id": "comp_demo_3",
+    "account_no": "****7005"
+  },
+  "7006": {
+    "bank_name": "演示银行A",
+    "bank_id": "demo_1_7006",
+    "sub_id": "comp_demo_3",
+    "account_no": "****7006"
+  }
+}

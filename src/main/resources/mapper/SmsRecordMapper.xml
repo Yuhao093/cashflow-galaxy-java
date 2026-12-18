@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clashflow.cashflow.sms.mapper.SmsRecordMapper">
+  <sql id="filters">
+    <where>
+      <if test="bankName != null and bankName != ''">AND s.bank_name = #{bankName}</if>
+      <if test="accountTail != null and accountTail != ''">AND s.account_tail = #{accountTail}</if>
+      <if test="direction != null and direction != ''">AND s.direction = #{direction}</if>
+      <if test="source != null and source != ''">AND s.source = #{source}</if>
+      <if test="dateFrom != null">AND s.tx_date &gt;= #{dateFrom}</if>
+      <if test="dateTo != null">AND s.tx_date &lt;= #{dateTo}</if>
+      <if test="allowedTails != null">
+        <choose>
+          <when test="allowedTails.size() == 0">AND 1 = 0</when>
+          <otherwise>AND s.account_tail IN
+            <foreach collection="allowedTails" item="tail" open="(" separator="," close=")">#{tail}</foreach>
+          </otherwise>
+        </choose>
+      </if>
+    </where>
+  </sql>
+  <select id="countTxnRows" resultType="long">
+    SELECT COUNT(*) FROM sms_records s <include refid="filters"/>
+  </select>
+  <select id="selectTxnRows" resultType="map">
+    SELECT s.id, s.tx_date AS tx_date, s.created_at AS created_at, s.bank_name AS bank_name,
+           s.account_tail AS account_tail, s.direction, s.amount, s.balance, s.description, s.source,
+           COALESCE((SELECT MAX(a.company_short) FROM accounts a WHERE a.tail=s.account_tail AND a.bank_name=s.bank_name), '未映射公司') AS company_short,
+           COALESCE(mr.id, 0) AS relation_id, COALESCE(mr.contract_id, 0) AS relation_contract_id,
+           COALESCE(mr.bill_id, 0) AS relation_bill_id, COALESCE(mr.status, 0) AS relation_status,
+           COALESCE(c.id, 0) AS contract_id, COALESCE(c.title, '') AS contract_title,
+           COALESCE(amt.id, 0) AS bill_id, COALESCE(amt.amount, 0) AS bill_amount,
+           COALESCE(amt.remark, '') AS bill_remark,
+           CASE WHEN amt.id IS NULL THEN 0 ELSE 1 END AS contract_found
+    FROM sms_records s
+    LEFT JOIN message_relation mr ON mr.id=(SELECT MAX(x.id) FROM message_relation x WHERE x.message_id=s.id AND x.status=1)
+    LEFT JOIN amount amt ON amt.id=mr.bill_id AND amt.is_deleted=0
+    LEFT JOIN contract c ON c.id=mr.contract_id AND c.is_deleted=0
+    <include refid="filters"/>
+    ORDER BY s.tx_date DESC, s.id DESC LIMIT #{limit} OFFSET #{offset}
+  </select>
+</mapper>

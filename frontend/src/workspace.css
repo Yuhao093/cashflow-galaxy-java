@@ -1,0 +1,40 @@
+/* Navigation and form density. Content width (not just viewport width) controls reflow. */
+.shell .workspace-bar{position:sticky;top:0;z-index:28;display:flex;align-items:center;gap:18px;min-width:0;min-height:52px;padding:0 20px;margin:0 -20px 16px;background:#fff;border-bottom:1px solid var(--cf-line)}
+.workspace-tabs{display:flex;align-items:center;flex:1;gap:5px;min-width:0;max-width:100%;overflow:auto;scrollbar-width:thin;overscroll-behavior-x:contain;padding:5px 1px}
+.shell .workspace-tabs .top-tab{flex:none;display:inline-flex;align-items:center;gap:0;background:transparent;border:1px solid transparent;border-radius:7px;height:32px;padding:0 4px;color:var(--cf-muted)}
+.shell .workspace-tabs .top-tab.active{background:#eef3fc;border-color:#d9e5f5;color:#2c5593}
+.shell .workspace-tabs .top-tab:hover{background:var(--cf-inset)}.tab-go{height:100%;border:0;background:transparent;font-family:inherit;font-weight:500;font-size:13px;line-height:1.2;color:inherit;padding:0 7px;cursor:pointer;white-space:nowrap}
+.shell .workspace-tabs .top-tab-close{width:22px;height:24px;color:inherit;line-height:1}.workspace-user{display:flex;align-items:center;gap:8px;flex:none;border-left:1px solid var(--cf-line);padding-left:14px;font-size:13px;color:var(--cf-muted)}
+.user-monogram{display:grid;place-items:center;background:var(--cf-iris);color:var(--cf-violet);font-weight:600;border-radius:50%;width:26px;height:26px}.workspace-user button,.small-menu-toggle{background:none;border:0;color:#445b79;font:inherit;cursor:pointer;padding:6px 7px;border-radius:5px}.workspace-user button:hover,.small-menu-toggle:hover{background:var(--cf-inset)}.small-menu-toggle{display:none}
+.shell :is(.workspace-bar,.sidebar) button:focus-visible{outline:2px solid #7798d3;outline-offset:-2px}
+.shell .content,.shell .content-body,.module-page,.module-page>section{min-width:0;max-width:100%}.shell .content-body :is(article,section,header,label,form){min-width:0;box-sizing:border-box}
+.shell .content-body :is(input,select,textarea){box-sizing:border-box;min-width:0;max-width:100%;font-family:inherit}
+.shell .content-body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.shell .content-body select{height:36px;padding:0 10px;border-radius:6px;font-size:13px}
+.shell .content-body textarea{line-height:1.55;padding:8px 10px}
+.shell .content-body :is(.rdm-filters,.pdm-filters,.rua-filters,.ppc-form-grid,.filters-row,.form-grid,.risk-filters,.ppm-tools,.dispatch-tools,.investment-tools,.ifm-tools){gap:12px;align-items:end;max-width:100%;min-width:0}
+.shell .content-body :is(.rdm-filters,.pdm-filters){grid-template-columns:repeat(auto-fit,minmax(min(100%,139px),1fr))}
+.shell .content-body :is(.rdm-filters,.pdm-filters,.rua-filters,.ppc-form-grid,.filters-row,.form-grid,.risk-filters,.ppm-tools,.dispatch-tools,.investment-tools,.ifm-tools) > label:not(:has(input[type=checkbox])){display:grid;grid-template-columns:minmax(0,1fr);gap:6px;color:var(--cf-muted);font-size:12px;align-content:end}
+.shell .content-body :is(.rdm-filters,.pdm-filters,.rua-filters,.ppc-form-grid,.filters-row,.form-grid,.risk-filters,.ppm-tools,.dispatch-tools,.investment-tools,.ifm-tools) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){width:100%}
+.shell .content-body label:has(>input[type=checkbox]){display:inline-flex;align-items:center;gap:7px;min-height:32px;width:auto;line-height:1.4}.shell .content-body input[type=checkbox]{flex:none;width:15px;height:15px;margin:0}
+.shell .content-body :is(.rdm-actions,.pdm-actions,.ppc-actions,.rua-actions,.cp-actions,.row-actions,.risk-head,.ppm-head,.dispatch-head,.ifm-head,.investment-head,.toolbar){flex-wrap:wrap;gap:10px}
+.shell .content-body .rdm-main,.shell .content-body .pdm-main{grid-template-columns:minmax(0,34fr) minmax(0,66fr)}.shell .content-body .ca-contract-split{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.shell .content-body :is(.dispatch-grid,.ifm-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr))}.shell .content-body :is(.cp-col,.form-grid,.item-row,.item-mini){min-width:0}
+.shell .content-body :is(.risk-filters,.dispatch-tools,.ifm-tools,.investment-tools,.ppm-tools)>button,.shell .content-body :is(.rdm-actions,.rua-actions,.pdm-actions,.ppc-actions)>button{min-height:36px;align-self:end}
+.shell .content-body :is(.rdm-kpis,.pdm-kpis,.risk-kpis,.investment-kpis,.ca-kpis,.ppc-kpis,.ppm-kpis,.dispatch-kpis,.ifm-kpis,.rua-kpis){gap:10px}
+/* Calm base for counts; accent surface for money or outstanding work. */
+.shell .content-body :is(.rdm-kpi,.pdm-kpi,.ca-kpi,.ppc-kpi,.ppm-kpi,.rua-kpi,.investment-kpis .kpi-card,.dispatch-kpi,.ifm-kpi,.risk-kpi){background:var(--cf-inset)}
+.shell .content-body :is(.rdm-kpi,.ca-kpi,.ifm-kpi):nth-last-child(-n+2){background:var(--cf-mint)}
+.shell .content-body :is(.pdm-kpi,.ppm-kpi,.dispatch-kpi):nth-last-child(-n+2){background:var(--cf-mist)}
+.shell .content-body :is(.ppc-kpi,.investment-kpis .kpi-card):nth-last-child(-n+2){background:var(--cf-iris)}
+.shell .content-body :is(.rua-kpi,.risk-kpi):has(strong.high,strong.danger){background:#faf2f0}
+.shell .content-body :is(.rua-kpi,.risk-kpi):has(strong.medium,strong.warning){background:#faf6ed}
+.module-page{container-type:inline-size}.shell .content-body [class$='-table-wrap'],.shell .content-body .table-wrap{max-width:100%;min-width:0;overflow-x:auto}
+@container (max-width:960px){.shell .content-body :is(.rdm-main,.pdm-main,.cp-grid-sub,.ca-contract-split){grid-template-columns:minmax(0,1fr)}.shell .content-body .risk-filters{width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr))}}
+@container (max-width:630px){.shell .content-body :is(.ppm-tools,.investment-tools,.ifm-tools,.dispatch-tools,.ppc-form-grid,.rua-filters){width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,137px),1fr))}.shell .content-body :is(.risk-grid,.ca-match,.ca-grid,.item-row){grid-template-columns:minmax(0,1fr)}.shell .content-body .form-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}.shell .content-body .item-mini{grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr))}.shell .content-body .contract-card-list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1080px){.shell{grid-template-columns:minmax(0,1fr)}.shell .workspace-bar{padding:0 12px;margin:0 -12px 12px;gap:8px}.shell .sidebar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;align-items:center;padding:6px 12px}.shell .sidebar .brand{margin:0;border:0;padding:3px 0}.small-menu-toggle{display:block;font-size:13px}.shell .sidebar .nav-root{display:none;grid-column:1/-1}.shell .sidebar.expanded .nav-root{display:block;max-height:50vh;overflow:auto;margin:8px 0}.workspace-user{padding-left:8px;gap:4px}}
+@media(max-width:580px){.workspace-user .account-name,.workspace-user .user-monogram{display:none}.workspace-user button{font-size:12px}.shell .workspace-bar{min-height:46px}.shell .content-body :is(.contract-panel,.ca-panel,.rdm-panel,.rua-panel,.pdm-panel,.ppc-panel,.ppm-panel,.dispatch-panel,.ifm-panel,.investment-panel,.risk-panel){padding:12px!important}.shell .content-body .receive-form-grid{grid-template-columns:minmax(0,1fr)}.shell .content-body .modal-mask{padding:10px}.shell .content-body .template-modal{max-width:100%}}
+
+/* Dense overview strips use complete rows rather than a single orphan metric. */
+@container (min-width:651px) { .shell .content-body :is(.rdm-kpis,.ppm-kpis){grid-template-columns:repeat(4,minmax(0,1fr))}.shell .content-body .pdm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@container (min-width:1440px) { .shell .content-body :is(.rdm-kpis,.ppm-kpis){grid-template-columns:repeat(8,minmax(0,1fr))}.shell .content-body .pdm-kpis{grid-template-columns:repeat(9,minmax(0,1fr))} }
+.shell .content-body :is(.rdm-kpi,.pdm-kpi):has(.warn){background:#faf2f0}.shell .content-body :is(.rdm-kpi,.pdm-kpi) strong.warn{color:#9f4f43}

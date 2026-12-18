@@ -1,0 +1,60 @@
+{
+  "root": {
+    "id": "group_root",
+    "name": "演示集团",
+    "short": "演示集团"
+  },
+  "companies": [
+    {
+      "id": "comp_demo_1",
+      "name": "演示公司1",
+      "short": "演示公司1",
+      "branches": [
+        {
+          "id": "branch_demo_1",
+          "name": "演示分部1",
+          "accounts": [
+            {
+              "bank": "演示银行A",
+              "tail": "7001"
+            },
+            {
+              "bank": "演示银行B",
+              "tail": "7002"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comp_demo_2",
+      "name": "演示公司2",
+      "short": "演示公司2",
+      "accounts": [
+        {
+          "bank": "演示银行B",
+          "tail": "7003"
+        },
+        {
+          "bank": "演示银行C",
+          "tail": "7004"
+        }
+      ]
+    },
+    {
+      "id": "comp_demo_3",
+      "name": "演示公司3",
+      "short": "演示公司3",
+      "accounts": [
+        {
+          "bank": "演示银行C",
+          "tail": "7005"
+        },
+        {
+          "bank": "演示银行A",
+          "tail": "7006"
+        }
+      ]
+    }
+  ]
+}
